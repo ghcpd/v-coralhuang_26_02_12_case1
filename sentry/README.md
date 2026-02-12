@@ -38,6 +38,26 @@ sentry_sdk.init(
 )
 ```
 
+#### Advanced Network Configuration
+
+You can customize socket options for the underlying network connection using the `socket_options` parameter:
+
+```python
+import sentry_sdk
+import socket
+
+sentry_sdk.init(
+    "https://...",
+    socket_options=[
+        (socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1),
+        (socket.SOL_TCP, socket.TCP_KEEPINTVL, 10),
+        (socket.SOL_TCP, socket.TCP_KEEPCNT, 6),
+    ],
+)
+```
+
+The `socket_options` parameter accepts a list of tuples in the format `(socket_level, socket_option, value)`. These options are applied to the underlying socket used for HTTP communication with Sentry. This is useful for configuring keep-alive behavior, timeouts, and other socket-level settings.
+
 ### Usage
 
 ```python
