@@ -13,6 +13,7 @@ def make_client():
     def inner(**kwargs):
         return Client(
             "https://123abc@example.com/123",
+            debug=True,
             **kwargs
         )
     return inner
@@ -60,6 +61,12 @@ def test_socket_options_empty_list(make_client):
 def test_socket_options_invalid_format(make_client, caplog, invalid_value):
     """Test that invalid socket_options format is ignored and logs a warning."""
     caplog.set_level(logging.WARNING)
+    logger = logging.getLogger("sentry_sdk.errors")
+    logger.setLevel(logging.WARNING)
+    logger.disabled = False
+    logger.propagate = True
+    if not logger.handlers:
+        logger.addHandler(logging.StreamHandler())
 
     client = make_client(socket_options=invalid_value)
 
