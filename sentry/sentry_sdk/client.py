@@ -148,6 +148,28 @@ def _get_options(*args, **kwargs):
     if rv["event_scrubber"] is None:
         rv["event_scrubber"] = EventScrubber()
 
+    # Validate socket_options: it must be a list of 3-tuples of ints or None.
+    import logging as _logging
+
+    socket_options = rv.get("socket_options")
+    if socket_options is not None:
+        if not isinstance(socket_options, list):
+            _logging.warning("socket_options unexpected format, ignoring it.")
+            rv["socket_options"] = None
+        else:
+            valid = True
+            for opt in socket_options:
+                if not (
+                    isinstance(opt, tuple)
+                    and len(opt) == 3
+                    and all(isinstance(i, int) for i in opt)
+                ):
+                    valid = False
+                    break
+            if not valid:
+                _logging.warning("socket_options unexpected format, ignoring it.")
+                rv["socket_options"] = None
+
     return rv
 
 

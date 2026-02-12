@@ -445,6 +445,7 @@ class HttpTransport(Transport):
             "num_pools": self._num_pools,
             "cert_reqs": "CERT_REQUIRED",
             "ca_certs": ca_certs or certifi.where(),
+            "socket_options": self.options.get("socket_options"),
         }
 
     def _in_no_proxy(self, parsed_dsn):
