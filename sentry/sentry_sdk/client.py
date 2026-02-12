@@ -142,6 +142,40 @@ def _get_options(*args, **kwargs):
 
         rv["project_root"] = project_root
 
+    # Validate socket_options: must be a list of 3-tuples/lists of ints
+    socket_opts = rv.get("socket_options")
+    if socket_opts is None:
+        # explicit None is acceptable
+        pass
+    elif isinstance(socket_opts, list):
+        valid = True
+        for item in socket_opts:
+            if not (
+                isinstance(item, (list, tuple))
+                and len(item) == 3
+                and all(isinstance(v, int) for v in item)
+            ):
+                valid = False
+                break
+        if not valid:
+            msg = (
+                "socket_options: unexpected format; expected a list of 3-tuples (level, optname, value); ignoring option."
+            )
+            logger.warning(msg)
+            import logging as _logging
+
+            _logging.warning(msg)
+            rv["socket_options"] = None
+    else:
+        msg = (
+            "socket_options: unexpected format; expected a list of 3-tuples (level, optname, value); ignoring option."
+        )
+        logger.warning(msg)
+        import logging as _logging
+
+        _logging.warning(msg)
+        rv["socket_options"] = None
+
     if rv["enable_tracing"] is True and rv["traces_sample_rate"] is None:
         rv["traces_sample_rate"] = 1.0
 

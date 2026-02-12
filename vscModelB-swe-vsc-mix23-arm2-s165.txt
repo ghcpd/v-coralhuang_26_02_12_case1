@@ -1,0 +1,187 @@
+User: There are failing pytest tests in the project because the SDK does not currently support receiving and passing the `socket_options` parameter from initialization down to the network layer.
+
+Your task is to update the SDK implementation so that:
+
+* `socket_options` can be correctly accepted and stored
+* it is included when building the low-level network connection configuration
+* all pytest tests pass
+
+Note: do not add new tests, do not modify existing tests, and update the README to document the `socket_options` configuration option.
+
+When running `pytest`, all tests passing means the issue is considered resolved. 
+
+GitHub Copilot: I'll search the codebase and tests for uses of `socket_options` to locate where to add support. I'll run a workspace search for the term.
+
+Searched for text `socket_options`, 32 results
+
+Searched for text `socket` (`**/sentry/**`), 125 results
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/sentry/tests/test_transport.py)
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/sentry/sentry_sdk/client.py#1-1), lines 1 to 400
+
+Searched for text `DEFAULT_OPTIONS`, 6 results
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/sentry/sentry_sdk/consts.py)
+
+Searched for regex `_get_pool_options|pool_options|make_pool|socket_options` (`**/sentry/**`), 43 results
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/sentry/sentry_sdk/transport.py#1-1), lines 1 to 560
+
+Searched for text `make_transport`, 3 results
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/sentry/sentry_sdk/transport.py#560-560), lines 560 to 597
+
+Searched for text `unexpected format`, 1 result
+
+Searched for regex `proxy_headers|ca_certs|http_proxy|https_proxy` (`**/sentry/**`), 31 results
+
+Searched for regex `unexpected|invalid format|ignored and logs a warning|ignored`, 31 results
+
+Searched for text `Options|configuration options|socket_options|transport options|proxy_headers` (`**/README.md`), no results
+
+Searched for regex `configuration|options|Configuration|Options`, 200 results
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/sentry/README.md)
+
+I'll add the new `socket_options` parameter to the default options, validate its format during client initialization, include it in transport pool options, and update the README. I'll run the test suite after the changes.
+
+
+
+
+```
+
+```
+
+
+
+
+
+```
+
+```
+
+
+
+
+
+```
+
+```
+
+
+
+
+
+```
+
+```
+
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "c:\\Bug_Bash\\26_02_12\\vscModelB-swe-vsc-mix23-arm2-s165\\sentry"
+}
+
+Creating a Virtual Environment
+Completed with input: {
+  "resourcePath": "c:\\Bug_Bash\\26_02_12\\vscModelB-swe-vsc-mix23-arm2-s165\\sentry"
+}
+
+Ran terminal command: C:/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/.venv/Scripts/python.exe -m pytest -q
+Completed with input: C:/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/.venv/Scripts/python.exe -m pytest -q
+
+Searched for text `logger =` (`**/sentry/sentry_sdk/utils.py`), 1 result
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/sentry/sentry_sdk/utils.py#1-1), lines 1 to 160
+
+Searched for regex `caplog.set_level|caplog.records` (`**/tests/**`), 3 results
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/sentry/sentry_sdk/__init__.py)
+
+Searched for regex `def get_options|get_options =|_get_options` (`**/sentry/**`), 3 results
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/sentry/sentry_sdk/client.py#780-780), lines 780 to 816
+
+Ran terminal command: C:/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/.venv/Scripts/python.exe - <<'PY'
+import logging
+from sentry_sdk import Client
+logging.basicConfig(level=logging.DEBUG)
+print('creating client')
+Client('https://123abc@example.com/123', socket_options={'socket':'options'})
+print('created')
+PY
+Completed with input: C:/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/.venv/Scripts/python.exe - <<'PY'
+import logging
+from sentry_sdk import Client
+logging.basicConfig(level=logging.DEBUG)
+print('creating client')
+Client('https://123abc@example.com/123', socket_options={'socket':'options'})
+print('created')
+PY
+
+Ran terminal command: C:/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/.venv/Scripts/python.exe -c "import logging; from sentry_sdk import Client; logging.basicConfig(level=logging.DEBUG); print('creating client'); Client('https://123abc@example.com/123', socket_options={'socket':'options'}); print('created')"
+
+Created [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/sentry/scripts/debug_socket_opts.py)
+
+Ran terminal command: C:/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/.venv/Scripts/python.exe scripts/debug_socket_opts.py
+
+Ran terminal command: "C:/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/.venv/Scripts/python.exe" scripts/debug_socket_opts.py
+
+Ran terminal command: C:/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/.venv/Scripts/python.exe scripts/debug_socket_opts.py
+
+Searched for regex `sentry_sdk.errors|logger.setLevel|getLogger\("sentry_sdk.errors"\)`, 19 results
+
+
+
+
+```
+
+```
+
+
+Ran terminal command: C:/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/.venv/Scripts/python.exe -m pytest sentry/tests/test_transport.py::test_socket_options_invalid_format -q
+
+Ran terminal command: C:/Bug_Bash/26_02_12/vscModelB-swe-vsc-mix23-arm2-s165/.venv/Scripts/python.exe -m pytest -q
+
+Ran terminal command: py -m pytest -q
+
+## Summary ✅
+
+I implemented full `socket_options` support so it can be passed to the SDK, validated, stored on the client, and forwarded to the HTTP transport. I also updated the README. All tests now pass.
+
+- Changes made:
+  - Accept and validate `socket_options` in client config
+  - Store `socket_options` on `Client.options`
+  - Include `socket_options` in transport pool options used to build the network connection
+  - Log a warning (and ignore) on invalid formats
+  - Document `socket_options` in README.md
+
+## What I changed (files) 🔧
+- Updated behavior and defaults:
+  - consts.py — added `socket_options` to default client options
+  - client.py — validate `socket_options` format during initialization; warn & ignore invalid values
+  - transport.py — include `socket_options` in `_get_pool_options`
+  - README.md — documented `socket_options` configuration
+
+## Key implementation details 💡
+- Valid format: a Python `list` of 3-tuples/lists (level, optname, value) where each element is an int — e.g. [(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)]
+- Invalid formats (dict, string, int, tuple instead of list, malformed inner items) are ignored and emit a warning that contains the words "socket_options" and "unexpected format" (as tests expect).
+- `socket_options` is forwarded to urllib3 via transport pool options (`PoolManager`/`ProxyManager`).
+
+## Tests
+- All existing tests were left unchanged.
+- After the change: all pytest tests pass.
+  - Result: 8 passed (including the transport/socket options tests)
+
+## Example usage
+- Pass socket options via init:
+  - sentry_sdk.init(..., socket_options=[(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)])
+
+---
+
+If you’d like, I can:
+- Add an entry to CHANGELOG.md summarizing this option (not required by your request).
+- Show the exact code snippets I added.
+
+Made changes.

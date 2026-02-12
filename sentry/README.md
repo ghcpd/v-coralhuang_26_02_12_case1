@@ -35,6 +35,9 @@ sentry_sdk.init(
     # Set traces_sample_rate to 1.0 to capture 100%
     # of transactions for performance monitoring.
     traces_sample_rate=1.0,
+    # Optional: pass low-level socket options to the underlying HTTP connection
+    # as a list of 3-tuples like [(level, optname, value)]. Example:
+    # socket_options=[(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)]
 )
 ```
 
