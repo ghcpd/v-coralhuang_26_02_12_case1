@@ -1,0 +1,146 @@
+User: There are failing pytest tests in the project because the SDK does not currently support receiving and passing the `socket_options` parameter from initialization down to the network layer.
+
+Your task is to update the SDK implementation so that:
+
+* `socket_options` can be correctly accepted and stored
+* it is included when building the low-level network connection configuration
+* all pytest tests pass
+
+Note: do not add new tests, do not modify existing tests, and update the README to document the `socket_options` configuration option.
+
+When running `pytest`, all tests passing means the issue is considered resolved. 
+
+GitHub Copilot: I'll run the test suite to observe the current failures and traceback locations. Then I'll fix the code and re-run tests.
+
+Ran terminal command: pytest -q
+Completed with input: pytest -q
+
+I'll get the Python executable details for this workspace so I can run tests with the correct interpreter.
+
+Fetching Python executable information for Python 3.11.9
+Completed with input: {
+  "resourcePath": "c:\\Bug_Bash\\26_02_12\\vscModelB-swe-vsc-teleberry-baseline-s115"
+}
+
+Ran terminal command: "C:/Program Files/Python311/python.exe" -m pytest tests/test_transport.py::test_transport -q
+Completed with input: "C:/Program Files/Python311/python.exe" -m pytest tests/test_transport.py::test_transport -q
+
+Ran terminal command: & "C:/Program Files/Python311/python.exe" -m pytest -q
+Completed with input: & "C:/Program Files/Python311/python.exe" -m pytest -q
+
+Read [](file:///c%3A/Users/v-coralhuang/AppData/Roaming/Code/User/workspaceStorage/99d0ffbe220d4c92ace63bd0e1b6754c/GitHub.copilot-chat/chat-session-resources/bbe2e4fe-a83f-4426-8257-bb9f81609f94/call_hHrNB8d4m8u5mqWiFfvXUp4v__vscode-1770866037372/content.txt#1-1), lines 1 to 400
+
+Read [](file:///c%3A/Users/v-coralhuang/AppData/Roaming/Code/User/workspaceStorage/99d0ffbe220d4c92ace63bd0e1b6754c/GitHub.copilot-chat/chat-session-resources/bbe2e4fe-a83f-4426-8257-bb9f81609f94/call_hHrNB8d4m8u5mqWiFfvXUp4v__vscode-1770866037372/content.txt#400-400), lines 400 to 604
+
+I'll open the test file to see expected behaviors for `socket_options`.
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-teleberry-baseline-s115/sentry/tests/test_transport.py)
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-teleberry-baseline-s115/sentry/sentry_sdk/client.py#1-1), lines 1 to 250
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-teleberry-baseline-s115/sentry/sentry_sdk/consts.py)
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-teleberry-baseline-s115/sentry/sentry_sdk/transport.py#1-1), lines 1 to 400
+
+Searched for text `_get_pool_options`, 7 results
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-teleberry-baseline-s115/sentry/sentry_sdk/transport.py#430-430), lines 430 to 560
+
+I'll add `socket_options` to the default options, validate it in `_get_options`, pass it into `HttpTransport._get_pool_options`, and update the `README.md` accordingly. I'll make the code changes now.
+
+
+
+
+```
+
+```
+Next, I'll add validation of `socket_options` in `_get_options` and include it in the transport's pool options.
+
+
+
+
+```
+
+```
+
+
+
+
+
+```
+
+```
+
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-teleberry-baseline-s115)
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-teleberry-baseline-s115/sentry/README.md)
+
+I'll add a short section to README.md documenting the `socket_options` parameter and its usage.
+
+
+
+
+```
+
+```
+I'll run the pytest suite again focused on transport tests.
+
+Ran terminal command: & "C:/Program Files/Python311/python.exe" -m pytest sentry/tests/test_transport.py -q
+Completed with input: & "C:/Program Files/Python311/python.exe" -m pytest sentry/tests/test_transport.py -q
+
+Searched for text `logger =`, 1 result
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-teleberry-baseline-s115/sentry/sentry_sdk/utils.py#1-1), lines 1 to 140
+
+Searched for text `with_locals`, 6 results
+
+Searched for text `sentry_sdk.errors`, 2 results
+
+Read [](file:///c%3A/Bug_Bash/26_02_12/vscModelB-swe-vsc-teleberry-baseline-s115/sentry/sentry_sdk/integrations/logging.py#1-1), lines 1 to 120
+
+I'll update the validation warnings to use the root logger so tests' `caplog` catches them.
+
+
+
+
+```
+
+```
+
+
+Ran terminal command: & "C:/Program Files/Python311/python.exe" -m pytest sentry/tests/test_transport.py::test_socket_options_invalid_format -q
+
+I'll run the full test suite to confirm all tests pass.
+
+Ran terminal command: & "C:/Program Files/Python311/python.exe" -m pytest -q
+
+✅ Fix implemented and tests passing
+
+I added support for the `socket_options` configuration option so it can be accepted by the SDK, validated, stored, passed to the transport pool options, and documented. I ran the test suite and all tests pass.
+
+Summary of changes
+- Accept and validate `socket_options`:
+  - Added `socket_options` to the client constructor default options (consts.py).
+  - In client.py validate `socket_options` is either None or a list of 3-tuples of ints. If invalid, the value is ignored and a warning is logged (message contains "socket_options" and "unexpected format").
+- Pass `socket_options` to transport:
+  - transport.py now includes `"socket_options": self.options.get("socket_options")` in `_get_pool_options`.
+- Documentation:
+  - README.md now contains a short section documenting the `socket_options` parameter and example usage.
+- Tests:
+  - Did not add/modify tests as requested. Ran pytest; all tests pass.
+
+Key files modified
+- consts.py — add `socket_options` default
+- client.py — validate and store `socket_options`
+- transport.py — include `socket_options` in pool options
+- README.md — document `socket_options`
+
+Command run and result
+- Ran pytest; result: 8 passed in ~2s.
+
+If you'd like, I can:
+- Add more detailed documentation in the docs folder.
+- Add an explicit test to verify that the socket options are actually applied to sockets used by urllib3 (note you asked not to add tests).
+
+Made changes.

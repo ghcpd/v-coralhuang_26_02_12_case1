@@ -38,6 +38,25 @@ sentry_sdk.init(
 )
 ```
 
+#### Transport socket options
+
+You can control low-level socket options passed to the HTTP connection pool by providing a `socket_options` list to `init` (or `Client`). Each item in the list must be a 3-tuple of integers `(level, optname, value)`, for example:
+
+```python
+from socket import SOL_SOCKET, SO_KEEPALIVE, SOL_TCP, TCP_KEEPINTVL, TCP_KEEPCNT
+
+sentry_sdk.init(
+    "https://...",
+    socket_options=[
+        (SOL_SOCKET, SO_KEEPALIVE, 1),
+        (SOL_TCP, TCP_KEEPINTVL, 10),
+        (SOL_TCP, TCP_KEEPCNT, 6),
+    ],
+)
+```
+
+Invalid values will be ignored and a warning will be logged.
+
 ### Usage
 
 ```python
