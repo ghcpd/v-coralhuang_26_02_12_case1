@@ -293,6 +293,7 @@ class ClientConstructor(object):
         enable_db_query_source=True,  # type: bool
         db_query_source_threshold_ms=100,  # type: int
         spotlight=None,  # type: Optional[Union[bool, str]]
+        socket_options=None,  # type: Optional[Any]
     ):
         # type: (...) -> None
         pass

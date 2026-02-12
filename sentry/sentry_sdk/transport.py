@@ -441,11 +441,18 @@ class HttpTransport(Transport):
 
     def _get_pool_options(self, ca_certs):
         # type: (Optional[Any]) -> Dict[str, Any]
-        return {
+        pool_options = {
             "num_pools": self._num_pools,
             "cert_reqs": "CERT_REQUIRED",
             "ca_certs": ca_certs or certifi.where(),
         }
+        
+        # Include socket_options if provided (already validated in _get_options)
+        socket_options = self.options.get("socket_options")
+        if socket_options is not None:
+            pool_options["socket_options"] = socket_options
+        
+        return pool_options
 
     def _in_no_proxy(self, parsed_dsn):
         # type: (Dsn) -> bool

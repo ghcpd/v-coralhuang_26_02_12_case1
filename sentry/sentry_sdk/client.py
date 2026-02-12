@@ -3,6 +3,7 @@ import os
 import uuid
 import random
 import socket
+import logging
 
 from sentry_sdk._compat import (
     PY37,
@@ -61,6 +62,9 @@ if TYPE_CHECKING:
 
 
 _client_init_debug = ContextVar("client_init_debug")
+
+# Separate logger for configuration validation warnings (not affected by debug filter)
+_config_logger = logging.getLogger("sentry_sdk.config")
 
 
 SDK_INFO = {
@@ -147,6 +151,15 @@ def _get_options(*args, **kwargs):
 
     if rv["event_scrubber"] is None:
         rv["event_scrubber"] = EventScrubber()
+
+    # Validate socket_options if provided
+    socket_options = rv.get("socket_options")
+    if socket_options is not None and not isinstance(socket_options, list):
+        _config_logger.warning(
+            "socket_options has unexpected format. Expected a list of tuples, got %s. Ignoring.",
+            type(socket_options).__name__
+        )
+        rv["socket_options"] = None
 
     return rv
 
