@@ -1,0 +1,11 @@
+There are failing pytest tests in the project because the SDK does not currently support receiving and passing the `socket_options` parameter from initialization down to the network layer.
+
+Your task is to update the SDK implementation so that:
+
+* `socket_options` can be correctly accepted and stored
+* it is included when building the low-level network connection configuration
+* all pytest tests pass
+
+Note: do not add new tests, do not modify existing tests, and update the README to document the `socket_options` configuration option.
+
+When running `pytest`, all tests passing means the issue is considered resolved. 

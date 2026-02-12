@@ -38,6 +38,12 @@ sentry_sdk.init(
 )
 ```
 
+#### Advanced Configuration
+
+The `init()` function accepts many other configuration options. Here are some of the most commonly used:
+
+- `socket_options`: A list of socket options to apply to the HTTP connections used for sending events to Sentry. Each option should be a tuple of `(level, optname, value)`. For example: `[(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)]`. Invalid formats will be ignored with a warning.
+
 ### Usage
 
 ```python

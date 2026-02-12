@@ -112,6 +112,20 @@ def _get_options(*args, **kwargs):
 
         rv[key] = value
 
+    # Validate socket_options
+    socket_options = rv.get("socket_options")
+    if socket_options is not None:
+        if not isinstance(socket_options, list) or not all(
+            isinstance(opt, tuple) and len(opt) == 3 and all(isinstance(x, int) for x in opt)
+            for opt in socket_options
+        ):
+            import logging
+            logging.warning(
+                "socket_options has unexpected format. Expected list of tuples like [(int, int, int), ...]. "
+                "Ignoring socket_options."
+            )
+            rv["socket_options"] = None
+
     if rv["dsn"] is None:
         rv["dsn"] = os.environ.get("SENTRY_DSN")
 
